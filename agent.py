@@ -12,7 +12,7 @@ load_dotenv()
 os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY")
 os.environ["GOOGLE_API_KEY"] = os.getenv("GOOGLE_API_KEY")
 
-model = init_chat_model(model="gemini-3.6-flash", model_provider="google_genai")
+model = init_chat_model(model="groq:openai/gpt-oss-120b")
 
 # Shared state for the active uploaded DataFrame and last generated result
 _state = {"df": None, "result_df": None, "last_code": ""}
@@ -79,6 +79,7 @@ Available columns: {list(df.columns)}
 Rules:
 1. Store the final summary table in a variable named `result_df`
 2. Use seaborn (`sns`) to plot the chart on the existing matplotlib axis `ax`
+3. Never call int() or float() on a Pandas Series; use pd.to_numeric(..., errors="coerce") or .astype(...) instead
 """
   response = coder.invoke(prompt)
 

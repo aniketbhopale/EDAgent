@@ -1,0 +1,10 @@
+streamlit
+pandas
+seaborn
+matplotlib
+pydantic
+python-dotenv
+langchain
+langchain-groq
+langchain-google-genai
+langgraph
