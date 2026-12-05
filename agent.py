@@ -1,5 +1,4 @@
 import os
-from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain.chat_models import init_chat_model
 from langgraph.checkpoint.memory import InMemorySaver
@@ -8,9 +7,17 @@ import pandas as pd
 from pydantic import BaseModel, Field
 import seaborn as sns
 
-load_dotenv()
-os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY")
-os.environ["GOOGLE_API_KEY"] = os.getenv("GOOGLE_API_KEY")
+try:
+  from dotenv import load_dotenv
+
+  load_dotenv()
+except ImportError:
+  pass
+
+if os.getenv("GROQ_API_KEY"):
+  os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY")
+if os.getenv("GOOGLE_API_KEY"):
+  os.environ["GOOGLE_API_KEY"] = os.getenv("GOOGLE_API_KEY")
 
 model = init_chat_model(model="groq:openai/gpt-oss-120b")
 
